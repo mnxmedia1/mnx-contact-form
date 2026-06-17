@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ota yhteyttä - MNX ART LAB LOVIISA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #ffa500;
+            font-style: italic;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%);
+            padding: 40px;
+            border-left: 4px solid #ffa500;
+            margin-bottom: 50px;
+            border-radius: 5px;
+        }
+
+        .intro-section h2 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .intro-section p {
+            color: #d0d0d0;
+            margin-bottom: 15px;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffa500;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #151515;
+            border: 1px solid #ffa500;
+            border-radius: 3px;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background-color: #1a1a1a;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffa500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        .form-group-half {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ffa500;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            color: #d0d0d0;
+            font-weight: normal;
+        }
+
+        .checkbox-label {
+            color: #ffa500;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .required {
+            color: #ffa500;
+        }
+
+        button {
+            background: linear-gradient(135deg, #d4af37 0%, #ffa500 100%);
+            color: #0a0a0a;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 3px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4caf50;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            color: #90ee90;
+        }
+
+        .error-message {
+            display: none;
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #f44336;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            color: #ff7f7f;
+        }
+
+        footer {
+            background-color: #0f0f0f;
+            border-top: 2px solid #d4af37;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: #a0a0a0;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #ffa500;
+            text-decoration: none;
+            border-bottom: 1px solid #ffa500;
+            transition: all 0.3s ease;
+            margin: 0 15px;
+        }
+
+        footer a:hover {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffa500, transparent);
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            main {
+                padding: 30px 15px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .form-group-half {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .intro-section {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📧 Ota yhteyttä</h1>
+        <p>MNX ART LAB LOVIISA</p>
+    </header>
+
+    <main>
+        <div class="intro-section">
+            <h2>✨ Haluamme kuulla sinusta!</h2>
+            <p>Oletko kiinnostunut osallistumaan MNX ART LAB LOVIISA:n projekteihin? Haluatko tietää lisää toiminnastamme? Täytä alla oleva lomake, ja otamme sinuun yhteyttä mahdollisimman pian.</p>
+            <p><strong>Vastaamme yleensä 1-2 työpäivässä.</strong></p>
+        </div>
+
+        <div class="form-container">
+            <div class="success-message" id="successMessage">
+                ✅ Kiitos yhteydenotostasi! Olemme vastaanottaneet viestisi ja otamme sinuun yhteyttä pian.
+            </div>
+            <div class="error-message" id="errorMessage">
+                ⚠️ Virhe lähettämisessä. Yritä uudelleen tai ota suoraan yhteyttä: mnxartlab@gmail.com
+            </div>
+
+            <form id="contactForm" action="https://formspree.io/f/xyzgkpvq" method="POST">
+                
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="name">Nimi <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Esim. Anna Virtanen">
+                </div>
+
+                <!-- Email and Phone -->
+                <div class="form-group-half">
+                    <div>
+                        <label for="email">Sähköpostiosoite <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="sinun@esimerkki.fi">
+                    </div>
+                    <div>
+                        <label for="phone">Puhelinnumero</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+358 50 123 4567">
+                    </div>
+                </div>
+
+                <!-- Contact Type -->
+                <div class="form-group">
+                    <label for="contactType">Yhteydenoton syy <span class="required">*</span></label>
+                    <select id="contactType" name="contact_type" required>
+                        <option value="">-- Valitse yksi --</option>
+                        <option value="Participate in Projects">Haluan osallistua projekteihin</option>
+                        <option value="General Inquiry">Yleinen tiedustelu</option>
+                    </select>
+                </div>
+
+                <!-- Interests in Cultural Activities -->
+                <div class="form-group">
+                    <span class="checkbox-label">Mitkä kulttuuritoiminnot kiinnostavat sinua?</span>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="visual" name="interests" value="Visuaalinen taide">
+                        <label for="visual">Visuaalinen taide (valokuvaus, piirustus, maalaus)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="music" name="interests" value="Musiikki">
+                        <label for="music">Musiikki & äänisivelys</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="performance" name="interests" value="Performanssi">
+                        <label for="performance">Performanssi & tanssi</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="writing" name="interests" value="Kirjoittaminen">
+                        <label for="writing">Kirjoittaminen & kirjallisuus</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="crafts" name="interests" value="Käsityöt">
+                        <label for="crafts">Käsityöt & design</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="digital" name="interests" value="Digitaalinen taide">
+                        <label for="digital">Digitaalinen taide & multimedia</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="volunteer" name="interests" value="Vapaaehtoistyö">
+                        <label for="volunteer">Vapaaehtoistyö & järjestäminen</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="other" name="interests" value="Muu">
+                        <label for="other">Muu</label>
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="message">Viesti <span class="required">*</span></label>
+                    <textarea id="message" name="message" required placeholder="Kerro meille lisää! Mitkä ovat sinun taiteelliset intressit? Mitä haluat toteuttaa? Mitä kysymyksiä sinulla on?"></textarea>
+                </div>
+
+                <!-- Consent -->
+                <div class="checkbox-group" style="margin-top: 30px; margin-bottom: 20px;">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">Hyväksyn, että MNX ART LAB LOVIISA voi käyttää tietojani yhteydenottoon</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit">📬 Lähetä viesti</button>
+
+            </form>
+        </div>
+
+        <div class="divider" style="margin-top: 60px;"></div>
+
+        <!-- Alternative Contact Info -->
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(255, 165, 0, 0.05); border-radius: 5px;">
+            <h3 style="color: #ffa500; margin-bottom: 20px;">📍 Muita tapoja ottaa yhteyttä</h3>
+            <p style="color: #d0d0d0; margin-bottom: 15px;">
+                📧 <strong>Sähköposti:</strong> <a href="mailto:mnxartlab@gmail.com" style="color: #ffa500; border-bottom: 1px solid #ffa500;">mnxartlab@gmail.com</a>
+            </p>
+            <p style="color: #d0d0d0; margin-bottom: 15px;">
+                📱 <strong>Instagram:</strong> <a href="https://www.instagram.com/neo.lumin?igsh=Nmw2aWc5MzZ0MmYz&utm_source=qr" target="_blank" style="color: #ffa500; border-bottom: 1px solid #ffa500;">@neo.lumin</a>
+            </p>
+            <p style="color: #d0d0d0;">
+                👤 <strong>Yhteyshenkilö:</strong> Jani L / Neo Lumin
+            </p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>🎨 MNX ART LAB LOVIISA</p>
+        <p><a href="https://mnxmedia1.github.io">Etusivu</a> | <a href="https://mnxmedia1.github.io/readables.html">Readables</a> | <a href="https://www.instagram.com/neo.lumin?igsh=Nmw2aWc5MzZ0MmYz&utm_source=qr" target="_blank">Instagram</a></p>
+        <p style="margin-top: 30px; color: #808080; font-size: 0.9em;">💬 Tervetuloa osaksi MNX ART LAB -yhteisöä!</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Get checked interests
+            const interests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                .map(checkbox => checkbox.value)
+                .join(', ');
+            
+            // Add interests to form data
+            if (interests) {
+                formData.append('Kiinnostuksen kohteet', interests);
+            }
+            
+            // Submit form
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('contactForm').style.display = 'none';
+                    window.scrollTo(0, 0);
+                } else {
+                    document.getElementById('errorMessage').style.display = 'block';
+                }
+            }).catch(error => {
+                document.getElementById('errorMessage').style.display = 'block';
+            });
+        });
+    </script>
+
+</body>
+</html>
